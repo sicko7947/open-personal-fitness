@@ -1,0 +1,423 @@
+{
+	"schema_version": 1,
+	"exercises": [
+		{
+			"id": "low_incline_smith_bench_press",
+			"name": "Low Incline Smith Machine Bench Press (15°)",
+			"aliases": [
+				"low incline smith bench",
+				"incline smith bench",
+				"smith incline bench press",
+				"史密斯上斜卧推",
+				"上斜史密斯卧推"
+			],
+			"muscle_group": "chest",
+			"secondary_muscles": ["shoulders", "arms"],
+			"pattern": "incline_press",
+			"unilateral": false,
+			"equipment": "smith_machine"
+		},
+		{
+			"id": "bb_bench_press",
+			"name": "Barbell Bench Press",
+			"aliases": ["bb bench press", "bench press", "flat bench", "杠铃卧推", "平板卧推", "卧推"],
+			"muscle_group": "chest",
+			"secondary_muscles": ["shoulders", "arms"],
+			"pattern": "flat_press",
+			"unilateral": false,
+			"equipment": "barbell"
+		},
+		{
+			"id": "life_fitness_machine_shoulder_press",
+			"name": "Life Fitness Machine Shoulder Press",
+			"aliases": [
+				"machine shoulder press",
+				"life fitness shoulder press",
+				"器械推肩",
+				"坐姿器械推肩"
+			],
+			"muscle_group": "shoulders",
+			"secondary_muscles": ["arms"],
+			"pattern": "vertical_press",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "db_shoulder_press",
+			"name": "DB Shoulder Press",
+			"aliases": ["dumbbell shoulder press", "哑铃推肩", "哑铃肩推"],
+			"muscle_group": "shoulders",
+			"secondary_muscles": ["arms"],
+			"pattern": "vertical_press",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "weighted_dips",
+			"name": "Weighted Dips",
+			"aliases": ["dips", "chest dips", "负重双杠臂屈伸", "双杠臂屈伸", "臂屈伸"],
+			"muscle_group": "chest",
+			"secondary_muscles": ["arms", "shoulders"],
+			"pattern": "dip",
+			"unilateral": false,
+			"equipment": "bodyweight_weighted"
+		},
+		{
+			"id": "machine_pec_deck",
+			"name": "Machine Pec Deck",
+			"aliases": ["pec deck", "pec fly", "chest fly", "蝴蝶机夹胸", "夹胸"],
+			"muscle_group": "chest",
+			"secondary_muscles": [],
+			"pattern": "chest_fly",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "crucifix_cable_lateral_raises",
+			"name": "Crucifix Cable Lateral Raises (45°)",
+			"aliases": [
+				"crucifix cable lateral raise",
+				"cable lateral raises",
+				"45 degree cable lateral raise",
+				"绳索侧平举",
+				"十字绳索侧平举"
+			],
+			"muscle_group": "shoulders",
+			"secondary_muscles": [],
+			"pattern": "lateral_raise",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "single_arm_triceps_pushdown",
+			"name": "Single Arm Triceps Pushdown",
+			"aliases": [
+				"one arm triceps pushdown",
+				"single arm pushdown",
+				"单臂绳索下压",
+				"单臂三头下压"
+			],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "triceps_extension",
+			"unilateral": true,
+			"equipment": "cable"
+		},
+		{
+			"id": "db_skull_crushers",
+			"name": "DB Skull Crushers",
+			"aliases": ["dumbbell skull crushers", "skull crushers", "哑铃仰卧臂屈伸", "哑铃碎颅者"],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "triceps_extension",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "hammer_strength_incline_chest_press",
+			"name": "Hammer Strength Incline Chest Press",
+			"aliases": [
+				"hammer incline press",
+				"hs incline chest press",
+				"悍马机上斜推胸",
+				"上斜器械推胸"
+			],
+			"muscle_group": "chest",
+			"secondary_muscles": ["shoulders", "arms"],
+			"pattern": "incline_press",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "seated_db_shoulder_press",
+			"name": "Seated DB Shoulder Press",
+			"aliases": ["seated dumbbell shoulder press", "坐姿哑铃推肩"],
+			"muscle_group": "shoulders",
+			"secondary_muscles": ["arms"],
+			"pattern": "vertical_press",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "smith_machine_jm_press",
+			"name": "Smith Machine JM Press",
+			"aliases": ["jm press", "smith jm press", "史密斯JM推举", "JM推"],
+			"muscle_group": "arms",
+			"secondary_muscles": ["chest"],
+			"pattern": "triceps_press",
+			"unilateral": false,
+			"equipment": "smith_machine"
+		},
+		{
+			"id": "high_to_low_kneeling_cable_chest_press",
+			"name": "High to Low Kneeling Cable Chest Press",
+			"aliases": [
+				"kneeling cable chest press",
+				"high to low cable fly",
+				"跪姿高位绳索夹胸",
+				"绳索下斜推胸"
+			],
+			"muscle_group": "chest",
+			"secondary_muscles": ["arms"],
+			"pattern": "decline_press",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "db_side_lateral_raises",
+			"name": "DB Side Lateral Raises",
+			"aliases": [
+				"db lateral raises",
+				"dumbbell lateral raise",
+				"side lateral raises",
+				"哑铃侧平举",
+				"侧平举"
+			],
+			"muscle_group": "shoulders",
+			"secondary_muscles": [],
+			"pattern": "lateral_raise",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "seated_cable_triceps_overhead_extension",
+			"name": "Seated Cable Triceps Overhead Extension",
+			"aliases": [
+				"cable overhead triceps extension",
+				"triceps overhead extension",
+				"坐姿绳索过头臂屈伸",
+				"绳索过头三头伸展"
+			],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "triceps_overhead_extension",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "straight_bar_triceps_pushdown",
+			"name": "Straight Bar Triceps Pushdown",
+			"aliases": ["triceps pushdown", "bar pushdown", "直杆三头下压", "直杆下压"],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "triceps_extension",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "wide_grip_pulldown",
+			"name": "Wide Grip Pulldown",
+			"aliases": ["lat pulldown", "wide grip lat pulldown", "宽握高位下拉", "高位下拉"],
+			"muscle_group": "back",
+			"secondary_muscles": ["arms"],
+			"pattern": "vertical_pull",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "incline_db_chest_supported_row",
+			"name": "Incline DB Chest Supported Row (Pronated Grip High Elbow)",
+			"aliases": [
+				"chest supported db row",
+				"incline db row",
+				"上斜哑铃俯身划船",
+				"胸部支撑哑铃划船"
+			],
+			"muscle_group": "back",
+			"secondary_muscles": ["shoulders", "arms"],
+			"pattern": "upper_back_row",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "one_arm_db_row",
+			"name": "One Arm DB Row",
+			"aliases": ["single arm db row", "dumbbell row", "单臂哑铃划船"],
+			"muscle_group": "back",
+			"secondary_muscles": ["arms"],
+			"pattern": "horizontal_row",
+			"unilateral": true,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "single_arm_seated_lat_pulldown",
+			"name": "Single Arm Seated Lat Focus Pulldown",
+			"aliases": ["single arm lat pulldown", "one arm pulldown", "单臂坐姿高位下拉", "单臂下拉"],
+			"muscle_group": "back",
+			"secondary_muscles": ["arms"],
+			"pattern": "vertical_pull",
+			"unilateral": true,
+			"equipment": "cable"
+		},
+		{
+			"id": "reverse_pec_deck",
+			"name": "Reverse Pec Deck",
+			"aliases": ["rear delt fly", "rear delt machine", "反向蝴蝶机", "蝴蝶机后束"],
+			"muscle_group": "shoulders",
+			"secondary_muscles": ["back"],
+			"pattern": "rear_delt_fly",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "single_arm_db_preacher_curls",
+			"name": "Single Arm DB Preacher Curls",
+			"aliases": ["db preacher curl", "preacher curls", "单臂哑铃牧师凳弯举", "牧师凳弯举"],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "biceps_curl",
+			"unilateral": true,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "seated_db_curls",
+			"name": "Seated DB Curls",
+			"aliases": ["seated dumbbell curls", "db curls", "坐姿哑铃弯举", "哑铃弯举"],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "biceps_curl",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "hammer_strength_low_to_high_row",
+			"name": "Hammer Strength Low to High Row",
+			"aliases": ["hammer strength row", "low to high row", "悍马机划船", "低拉高划船"],
+			"muscle_group": "back",
+			"secondary_muscles": ["arms"],
+			"pattern": "horizontal_row",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "single_arm_kneeling_lat_cable_row",
+			"name": "Single Arm Kneeling Lat Focus Cable Row",
+			"aliases": ["kneeling cable row", "single arm cable row", "单臂跪姿绳索划船"],
+			"muscle_group": "back",
+			"secondary_muscles": ["arms"],
+			"pattern": "horizontal_row",
+			"unilateral": true,
+			"equipment": "cable"
+		},
+		{
+			"id": "straight_arm_cable_pullover",
+			"name": "Straight Arm Cable Pullover",
+			"aliases": ["straight arm pulldown", "cable pullover", "直臂下压", "绳索直臂下拉"],
+			"muscle_group": "back",
+			"secondary_muscles": [],
+			"pattern": "lat_pullover",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "incline_db_curls",
+			"name": "Incline DB Curls (45°)",
+			"aliases": ["incline dumbbell curls", "45 degree db curls", "上斜哑铃弯举"],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "biceps_curl",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "standing_cable_curls",
+			"name": "Standing Cable Curls",
+			"aliases": ["cable curls", "站姿绳索弯举", "绳索弯举"],
+			"muscle_group": "arms",
+			"secondary_muscles": [],
+			"pattern": "biceps_curl",
+			"unilateral": false,
+			"equipment": "cable"
+		},
+		{
+			"id": "smith_machine_back_squat",
+			"name": "Smith Machine Back Squat",
+			"aliases": ["smith squat", "back squat", "史密斯深蹲", "深蹲"],
+			"muscle_group": "legs",
+			"secondary_muscles": ["core"],
+			"pattern": "squat",
+			"unilateral": false,
+			"equipment": "smith_machine"
+		},
+		{
+			"id": "db_romanian_deadlift",
+			"name": "DB Romanian Deadlift",
+			"aliases": ["db rdl", "romanian deadlift", "rdl", "哑铃罗马尼亚硬拉", "罗马尼亚硬拉"],
+			"muscle_group": "legs",
+			"secondary_muscles": ["back"],
+			"pattern": "hip_hinge",
+			"unilateral": false,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "db_walking_lunges",
+			"name": "DB Walking Lunges",
+			"aliases": ["walking lunges", "lunges", "哑铃箭步蹲", "箭步走"],
+			"muscle_group": "legs",
+			"secondary_muscles": [],
+			"pattern": "lunge",
+			"unilateral": true,
+			"equipment": "dumbbell"
+		},
+		{
+			"id": "seated_leg_curls",
+			"name": "Seated Leg Curls",
+			"aliases": ["leg curls", "坐姿腿弯举", "腿弯举"],
+			"muscle_group": "legs",
+			"secondary_muscles": [],
+			"pattern": "leg_curl",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "leg_extension",
+			"name": "Leg Extension",
+			"aliases": ["leg extensions", "坐姿腿屈伸", "腿屈伸"],
+			"muscle_group": "legs",
+			"secondary_muscles": [],
+			"pattern": "leg_extension",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "standing_calf_raise",
+			"name": "Standing Calf Raise",
+			"aliases": ["standing calf raises", "calf raise", "站姿提踵", "提踵"],
+			"muscle_group": "legs",
+			"secondary_muscles": [],
+			"pattern": "calf_raise",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "deadlift",
+			"name": "Deadlift",
+			"aliases": ["barbell deadlift", "conventional deadlift", "硬拉", "传统硬拉"],
+			"muscle_group": "legs",
+			"secondary_muscles": ["back", "core"],
+			"pattern": "hip_hinge",
+			"unilateral": false,
+			"equipment": "barbell"
+		},
+		{
+			"id": "leg_press",
+			"name": "Leg Press",
+			"aliases": ["倒蹬", "腿举"],
+			"muscle_group": "legs",
+			"secondary_muscles": [],
+			"pattern": "squat",
+			"unilateral": false,
+			"equipment": "machine"
+		},
+		{
+			"id": "db_bulgarian_split_squat",
+			"name": "DB Bulgarian Split Squat",
+			"aliases": ["bulgarian split squat", "split squat", "保加利亚分腿蹲", "哑铃保加利亚蹲"],
+			"muscle_group": "legs",
+			"secondary_muscles": [],
+			"pattern": "lunge",
+			"unilateral": true,
+			"equipment": "dumbbell"
+		}
+	]
+}

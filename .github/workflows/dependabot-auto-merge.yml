@@ -1,0 +1,137 @@
+name: Dependabot Auto-Merge
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  # Required to read commit check-runs (else the check-runs API returns 403).
+  checks: read
+
+jobs:
+  auto-merge:
+    name: Auto-merge verified Dependabot PR
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
+    steps:
+      - name: Verify and squash-merge eligible Dependabot PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+
+            function ghJson(args) {
+              const out = execFileSync("gh", args, { encoding: "utf8" });
+              return JSON.parse(out);
+            }
+
+            const repo = process.env.REPO;
+            const headSha = process.env.HEAD_SHA;
+
+            const prs = ghJson([
+              "api",
+              `repos/${repo}/commits/${headSha}/pulls`,
+            ]);
+
+            const eligiblePrs = prs.filter(
+              (pr) =>
+                pr.state === "open" &&
+                !pr.draft &&
+                pr.user?.login === "dependabot[bot]" &&
+                pr.base?.ref === "main" &&
+                pr.head?.sha === headSha &&
+                pr.head?.repo?.full_name === repo,
+            );
+
+            if (eligiblePrs.length === 0) {
+              console.log("No open Dependabot PR matched head SHA; skipping.");
+              process.exit(0);
+            }
+
+            for (const pr of eligiblePrs) {
+              const title = pr.title || "";
+              const body = pr.body || "";
+              const labels = (pr.labels || []).map((l) => (l.name || "").toLowerCase());
+              const isSecurity =
+                labels.includes("security") ||
+                /\bsecurity\b/i.test(body);
+
+              // Dependabot records the update type in the PR body metadata, e.g.
+              // "update-type: version-update:semver-major". Treat a body match or
+              // a title version-jump as a major bump (either one is enough).
+              const isMajorFromMetadata = /update-type:\s*version-update:semver-major/i.test(body);
+              const semverMatch = /from\s+v?(\d+)\.\d+[\w.-]*\s+to\s+v?(\d+)\.\d+[\w.-]*/i.exec(title);
+              const isMajorFromTitle = Boolean(semverMatch) && semverMatch[1] !== semverMatch[2];
+              const isMajorBump = isMajorFromMetadata || isMajorFromTitle;
+
+              // Skip automatic merge for non-security major version bumps
+              if (isMajorBump && !isSecurity) {
+                console.log(`Skipping auto-merge for major bump PR #${pr.number}: ${title}`);
+                continue;
+              }
+
+              // GitHub blocks GITHUB_TOKEN from merging PRs that edit .github/workflows/*
+              const files = ghJson(["api", `repos/${repo}/pulls/${pr.number}/files`]);
+              const touchesWorkflows = files.some((f) =>
+                (f.filename || "").startsWith(".github/workflows/"),
+              );
+              if (touchesWorkflows) {
+                console.log(`Skipping auto-merge for workflow-editing PR #${pr.number}: ${title}`);
+                continue;
+              }
+
+              // Confirm no other check runs on this commit failed or are still running.
+              // If the check-runs API is queried before checks register (or while they
+              // are still in progress), treat it as a skip (fail-closed), not a merge.
+              const checks = ghJson([
+                "api",
+                `repos/${repo}/commits/${headSha}/check-runs?per_page=100`,
+              ]);
+              const runs = checks.check_runs || [];
+              if (runs.length === 0) {
+                console.log(
+                  `No check runs registered yet for ${headSha}; skipping merge for PR #${pr.number} (fail-closed).`,
+                );
+                continue;
+              }
+              const badRun = runs.find(
+                (r) =>
+                  r.status !== "completed" ||
+                  !["success", "neutral", "skipped"].includes(r.conclusion),
+              );
+              if (badRun) {
+                const state =
+                  badRun.status === "completed"
+                    ? badRun.conclusion
+                    : `${badRun.status} (still running)`;
+                console.log(
+                  `Check "${badRun.name}" is ${state}; skipping merge for PR #${pr.number} (fail-closed).`,
+                );
+                continue;
+              }
+
+              console.log(`Squash-merging Dependabot PR #${pr.number}: ${title}`);
+              execFileSync(
+                "gh",
+                [
+                  "pr",
+                  "merge",
+                  String(pr.number),
+                  "--repo",
+                  repo,
+                  "--squash",
+                  "--delete-branch",
+                ],
+                { stdio: "inherit" },
+              );
+            }
+          '

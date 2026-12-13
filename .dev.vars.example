@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local `cf dev` testing (gitignored).
+# Fine-grained GitHub PAT scoped ONLY to example-user/open-personal-fitness (Contents: Read and write)
+GITHUB_TOKEN=github_pat_replace_me
+
+# Random bearer token used by MCP clients in `Authorization: Bearer <token>`
+MCP_AUTH_TOKEN=replace_with_a_long_random_secret
+
+# Passphrase for the OAuth consent page only (the "MCP Passphrase" prompt).
+# Leave empty to fall back to MCP_AUTH_TOKEN.
+CONSENT_PASSWORD=

@@ -1,0 +1,56 @@
+version: 2
+updates:
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    # Supply-chain grace period (security/CVE updates are automatically exempt and open immediately)
+    cooldown:
+      default-days: 5
+      semver-patch-days: 3
+      semver-minor-days: 5
+      semver-major-days: 10
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      vite-plus-toolchain:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "vite"
+          - "vite-plus"
+          - "vitest"
+          - "@voidzero-dev/*"
+          - "@cloudflare/*"
+          - "cf"
+      non-major-updates:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions-updates:
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"

@@ -1,0 +1,123 @@
+name: Deploy (manual)
+
+# Manual, production-only deploy. CI (ci.yml) verifies every pull request and
+# auto-deploys pushes to main; this workflow is the manual path for re-running a
+# deploy or rolling forward a known commit from the Actions tab. Runtime secrets
+# (GITHUB_TOKEN, MCP_AUTH_TOKEN, CONSENT_PASSWORD) persist on the Worker, so this
+# workflow only requires CLOUDFLARE_API_TOKEN; any runtime secret you do provide
+# is uploaded, and omitted ones are left unchanged.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Never run two production deploys at once.
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Worker to production
+    runs-on: ubuntu-latest
+    environment: production
+    # workflow_dispatch lets a run target any branch; only main may reach production.
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck, lint, and format check
+        run: bun run check
+
+      - name: Run test suite
+        run: bun run test
+
+      - name: Build Worker bundle
+        run: bun run build
+
+      # Auth is taken from CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID, which `cf`
+      # reads from the environment (same variables Wrangler uses) — no interactive
+      # `cf auth login` is needed in CI. CLOUDFLARE_ACCOUNT_ID is only exported when
+      # the secret exists; otherwise `cf` falls back to accountId in cloudflare.config.ts.
+      - name: Configure Cloudflare account
+        env:
+          CLOUDFLARE_ACCOUNT_ID_INPUT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -n "${CLOUDFLARE_ACCOUNT_ID_INPUT:-}" ]; then
+            echo "CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID_INPUT}" >> "$GITHUB_ENV"
+          else
+            echo "CLOUDFLARE_ACCOUNT_ID not provided; using accountId from cloudflare.config.ts."
+          fi
+
+      - name: Preflight - verify Cloudflare credentials are present
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FITNESS_GITHUB_TOKEN: ${{ secrets.FITNESS_GITHUB_TOKEN }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+          CONSENT_PASSWORD: ${{ secrets.CONSENT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::error::Missing required repository secret: CLOUDFLARE_API_TOKEN."
+            exit 1
+          fi
+          for name in FITNESS_GITHUB_TOKEN MCP_AUTH_TOKEN CONSENT_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::notice::${name} is not set; the Worker's existing value will be kept."
+            fi
+          done
+
+      - name: Verify working tree is clean before deploy
+        run: |
+          set -euo pipefail
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Working tree is dirty after check/test/build. Refusing to deploy an uncommitted build."
+            git status --porcelain
+            exit 1
+          fi
+          echo "Working tree clean at ${GITHUB_SHA}."
+
+      - name: Deploy prebuilt Worker to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          FITNESS_GITHUB_TOKEN: ${{ secrets.FITNESS_GITHUB_TOKEN }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+          CONSENT_PASSWORD: ${{ secrets.CONSENT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          SECRETS_FILE="$(mktemp)"
+          # Always remove the secrets file, even on failure.
+          trap 'rm -f "$SECRETS_FILE"' EXIT
+          jq -n \
+            --arg gh "${FITNESS_GITHUB_TOKEN:-}" \
+            --arg mcp "${MCP_AUTH_TOKEN:-}" \
+            --arg cp "${CONSENT_PASSWORD:-}" \
+            '{} + (if $gh  != "" then {GITHUB_TOKEN: $gh} else {} end)
+                + (if $mcp != "" then {MCP_AUTH_TOKEN: $mcp} else {} end)
+                + (if $cp  != "" then {CONSENT_PASSWORD: $cp} else {} end)' \
+            > "$SECRETS_FILE"
+          # Empty values must never be deployed: they would overwrite the Worker's
+          # existing runtime secrets with blanks.
+          if [ "$(jq 'length' "$SECRETS_FILE")" -gt 0 ]; then
+            cf deploy --prebuilt --secrets-file "$SECRETS_FILE" --message "Deploy ${GITHUB_SHA}"
+          else
+            echo "No runtime secrets provided; keeping the Worker's existing secrets."
+            cf deploy --prebuilt --message "Deploy ${GITHUB_SHA}"
+          fi

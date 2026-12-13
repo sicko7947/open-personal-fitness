@@ -1,0 +1,316 @@
+{
+	"schema_version": 1,
+	"rotation": ["PUSH A", "PULL A", "LOWER A", "PUSH B", "PULL B", "LOWER B"],
+	"splits": {
+		"PUSH A": {
+			"focus": "Chest / Shoulders / Triceps",
+			"exercises": [
+				{
+					"slot": "A",
+					"exercise_id": "low_incline_smith_bench_press",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "B",
+					"exercise_id": "life_fitness_machine_shoulder_press",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "C",
+					"exercise_id": "weighted_dips",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "D",
+					"exercise_id": "machine_pec_deck",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "E",
+					"exercise_id": "crucifix_cable_lateral_raises",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "F",
+					"exercise_id": "single_arm_triceps_pushdown",
+					"target_sets": 3,
+					"target_reps": "12-15 each",
+					"active": true
+				},
+				{
+					"slot": "G",
+					"exercise_id": "db_skull_crushers",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				}
+			]
+		},
+		"PULL A": {
+			"focus": "Back / Rear Delts / Biceps",
+			"exercises": [
+				{
+					"slot": "A",
+					"exercise_id": "wide_grip_pulldown",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "B",
+					"exercise_id": "incline_db_chest_supported_row",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "C",
+					"exercise_id": "one_arm_db_row",
+					"target_sets": 3,
+					"target_reps": "10-12 each",
+					"active": true
+				},
+				{
+					"slot": "D",
+					"exercise_id": "single_arm_seated_lat_pulldown",
+					"target_sets": 3,
+					"target_reps": "10-12 each",
+					"active": true
+				},
+				{
+					"slot": "E",
+					"exercise_id": "reverse_pec_deck",
+					"target_sets": 3,
+					"target_reps": "12-15",
+					"active": true
+				},
+				{
+					"slot": "F",
+					"exercise_id": "single_arm_db_preacher_curls",
+					"target_sets": 3,
+					"target_reps": "10-12 each",
+					"active": true
+				},
+				{
+					"slot": "G",
+					"exercise_id": "seated_db_curls",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				}
+			]
+		},
+		"LOWER A": {
+			"focus": "Quads / Hamstrings / Glutes / Calves",
+			"exercises": [
+				{
+					"slot": "A",
+					"exercise_id": "smith_machine_back_squat",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "B",
+					"exercise_id": "db_romanian_deadlift",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "C",
+					"exercise_id": "db_walking_lunges",
+					"target_sets": 3,
+					"target_reps": "10-12 each",
+					"active": true
+				},
+				{
+					"slot": "D",
+					"exercise_id": "seated_leg_curls",
+					"target_sets": 3,
+					"target_reps": "12-15",
+					"active": true
+				},
+				{
+					"slot": "E",
+					"exercise_id": "leg_extension",
+					"target_sets": 3,
+					"target_reps": "12-15",
+					"active": true
+				},
+				{
+					"slot": "F",
+					"exercise_id": "standing_calf_raise",
+					"target_sets": 3,
+					"target_reps": "15-20",
+					"active": true
+				}
+			]
+		},
+		"PUSH B": {
+			"focus": "Chest / Shoulders / Triceps",
+			"exercises": [
+				{
+					"slot": "A",
+					"exercise_id": "hammer_strength_incline_chest_press",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "B",
+					"exercise_id": "seated_db_shoulder_press",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "C",
+					"exercise_id": "smith_machine_jm_press",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "D",
+					"exercise_id": "high_to_low_kneeling_cable_chest_press",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "E",
+					"exercise_id": "db_side_lateral_raises",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "F",
+					"exercise_id": "seated_cable_triceps_overhead_extension",
+					"target_sets": 3,
+					"target_reps": "12-15",
+					"active": true
+				},
+				{
+					"slot": "G",
+					"exercise_id": "straight_bar_triceps_pushdown",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				}
+			]
+		},
+		"PULL B": {
+			"focus": "Back / Biceps",
+			"exercises": [
+				{
+					"slot": "A",
+					"exercise_id": "single_arm_seated_lat_pulldown",
+					"target_sets": 3,
+					"target_reps": "8-10 each",
+					"active": true
+				},
+				{
+					"slot": "B",
+					"exercise_id": "hammer_strength_low_to_high_row",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "C",
+					"exercise_id": "single_arm_kneeling_lat_cable_row",
+					"target_sets": 3,
+					"target_reps": "10-12 each",
+					"active": true
+				},
+				{
+					"slot": "D",
+					"exercise_id": "wide_grip_pulldown",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "E",
+					"exercise_id": "straight_arm_cable_pullover",
+					"target_sets": 3,
+					"target_reps": "12-15",
+					"active": true
+				},
+				{
+					"slot": "F",
+					"exercise_id": "incline_db_curls",
+					"target_sets": 3,
+					"target_reps": "8-10",
+					"active": true
+				},
+				{
+					"slot": "G",
+					"exercise_id": "standing_cable_curls",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				}
+			]
+		},
+		"LOWER B": {
+			"focus": "Posterior Chain / Quads / Calves",
+			"exercises": [
+				{
+					"slot": "A",
+					"exercise_id": "deadlift",
+					"target_sets": 3,
+					"target_reps": "6-8",
+					"active": true
+				},
+				{
+					"slot": "B",
+					"exercise_id": "leg_press",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "C",
+					"exercise_id": "db_bulgarian_split_squat",
+					"target_sets": 3,
+					"target_reps": "10-12 each",
+					"active": true
+				},
+				{
+					"slot": "D",
+					"exercise_id": "leg_extension",
+					"target_sets": 3,
+					"target_reps": "10-12",
+					"active": true
+				},
+				{
+					"slot": "E",
+					"exercise_id": "seated_leg_curls",
+					"target_sets": 3,
+					"target_reps": "12-15",
+					"active": true
+				},
+				{
+					"slot": "F",
+					"exercise_id": "standing_calf_raise",
+					"target_sets": 3,
+					"target_reps": "15-20",
+					"active": true
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"schema_version": 1,
+	"updated_at": "2025-01-01",
+	"timezone": "UTC",
+	"units": {
+		"weight": "kg",
+		"energy": "kcal"
+	},
+	"nutrition": {
+		"kcal": 2500,
+		"kj": 10460,
+		"protein_g": 180,
+		"carbs_g": 280,
+		"fat_g": 70
+	},
+	"bodyweight": {
+		"goal_type": null,
+		"target_weight_kg": null,
+		"target_rate_kg_per_week": null,
+		"target_date": null
+	},
+	"strength_goals": []
+}
