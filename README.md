@@ -1,6 +1,6 @@
 # Open Personal Fitness OS (MCP + GitHub Storage)
 
-Stateless MCP server backed directly by this private GitHub repository—no database and no web dashboard. Log workouts, barcode or estimated nutrition, and morning bodyweight in natural language from phone or desktop, and query structured trends and goal forecasts for on-the-fly AI charting.
+Stateless MCP server backed directly by a private GitHub repository—no database and no web dashboard. Log workouts, barcode or estimated nutrition, and morning bodyweight in natural language from phone or desktop, and query structured trends and goal forecasts for on-the-fly AI charting.
 
 ## Repository Layout
 
